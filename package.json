@@ -30,6 +30,8 @@
     "packages/*"
   ],
   "resolutions": {
-    "effect": "3.22.4"
+    "effect": "3.22.4",
+    "cross-spawn": "^7.1.1",
+    "@effect/platform": "0.97.2"
   }
 }
