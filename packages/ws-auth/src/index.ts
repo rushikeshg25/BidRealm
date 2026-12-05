@@ -51,14 +51,18 @@ export const verifyTicket = (
 ): TicketPayload | null => {
   if (!ticket) return null;
 
-  const [body, signature] = ticket.split('.');
+  const parts = ticket.split('.');
+  if (parts.length !== 2) return null;
+  const [body, signature] = parts;
   if (!body || !signature) return null;
 
   const expected = sign(body, secret);
-  // Both are base64url of a 32-byte digest, so lengths match unless the ticket
-  // is malformed; timingSafeEqual throws on a length mismatch, hence the guard.
-  if (signature.length !== expected.length) return null;
-  if (!timingSafeEqual(Buffer.from(signature), Buffer.from(expected))) return null;
+  // Compare byte lengths: attacker-controlled Unicode can have the expected
+  // character count but encode to a larger buffer, which timingSafeEqual rejects.
+  const signatureBytes = Buffer.from(signature);
+  const expectedBytes = Buffer.from(expected);
+  if (signatureBytes.length !== expectedBytes.length) return null;
+  if (!timingSafeEqual(signatureBytes, expectedBytes)) return null;
 
   let payload: TicketPayload;
   try {

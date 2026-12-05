@@ -34,6 +34,11 @@ describe('verifyTicket', () => {
     expect(verifyTicket(forged, AUCTION, SECRET)).toBeNull();
   });
 
+  it('rejects trailing ticket segments', () => {
+    const ticket = createTicket(USER, AUCTION, SECRET);
+    expect(verifyTicket(`${ticket}.extra`, AUCTION, SECRET)).toBeNull();
+  });
+
   it('rejects a ticket minted for a different auction', () => {
     const ticket = createTicket(USER, 'auction_other', SECRET);
 
@@ -68,6 +73,8 @@ describe('verifyTicket', () => {
     ['empty signature', 'body.'],
     ['unparseable body', `${Buffer.from('not json').toString('base64url')}.sig`],
     ['signature of the wrong length', 'body.short'],
+    ['multibyte signature with matching character length', `body.${'é'.repeat(43)}`],
+    ['non-ASCII signature', `body.${'😀'.repeat(21)}a`],
   ])('returns null for %s rather than throwing', (_label, ticket) => {
     expect(() => verifyTicket(ticket as string | null, AUCTION, SECRET)).not.toThrow();
     expect(verifyTicket(ticket as string | null, AUCTION, SECRET)).toBeNull();
