@@ -71,7 +71,7 @@ const DateTimePickerComponent = ({
             selected={value}
             onSelect={(date) => date && onChange(withDate(date))}
             disabled={{ before: new Date() }}
-            initialFocus
+            autoFocus
           />
         </PopoverContent>
       </Popover>
