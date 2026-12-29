@@ -47,8 +47,8 @@
     "zustand": "^5.0.16",
     "@repo/ws-auth": "*",
     "@repo/db": "*",
-    "better-auth": "^1.7.14",
-    "@better-auth/prisma-adapter": "^1.7.14",
+    "better-auth": "^1.7.16",
+    "@better-auth/prisma-adapter": "^1.7.16",
     "@repo/env": "*"
   },
   "devDependencies": {
